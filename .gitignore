@@ -30,8 +30,15 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files - NEVER commit these!
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.docker
 
 # vercel
 .vercel
@@ -39,3 +46,38 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma
+/src/generated/prisma
+prisma/*.db
+prisma/*.db-journal
+prisma/dev.db*
+prisma/migrations/*/migration.sql
+*.db
+*.db-journal
+
+# credentials and sensitive data
+test-twitter-creds.js
+add-credentials.js
+*.key
+*.cert
+*.p12
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+docker-data/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
